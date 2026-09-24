@@ -18,7 +18,7 @@ using namespace mlir::tosa;
 // leads to extreme compile times (>3.5 minutes) during InstCombine and greedy
 // register allocation due to shadow/origin instrumentation overhead. Disable
 // optimization under MSan to keep build times manageable.
-#if LLVM_MEMORY_SANITIZER_BUILD
+#if LLVM_ADDRESS_SANITIZER_BUILD || LLVM_MEMORY_SANITIZER_BUILD
 __attribute__((optnone))
 #else
 LLVM_ATTRIBUTE_MINSIZE
